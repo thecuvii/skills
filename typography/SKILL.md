@@ -4,7 +4,7 @@ description: "Opinionated web and UI typography rules for hierarchy, proximity o
 license: MIT
 metadata:
   author: cuvii
-  version: "0.1.0"
+  version: "0.3.0"
   source: "https://cuvii.dev/notes/typography/"
 ---
 
@@ -31,25 +31,26 @@ Identify the surface before setting font sizes, leading, or wrapping. Do not app
 ## 3. Hierarchy and Proximity
 
 - Pull the fewest levers needed (space, size, weight, color). Do not stack larger size, heavier weight, accent color, and borders together; when everything shouts, nothing stands out.
-- **Ban routine row dividers.** Do not place hairline borders or `<hr>` elements between settings rows, list items, or cards by default. Separate groups by proximity instead: tight inner spacing (`4px` between label and description) and 4× to 6× larger outer spacing (`24px` between groups). Add a divider only when spacing alone cannot separate dense sibling rows.
-- **Make heading spacing asymmetric.** Put 3× to 4× more space above a heading than below it (e.g., `22px` top, `6px` bottom) so the heading visually binds to the paragraph below it, not the one above. Even a heading matching body size and weight reads as a heading when spacing is asymmetric.
+- **Ban routine row and section dividers.** Do not place hairline borders or `<hr>` elements between settings rows, list items, cards, or major page sections by default. Separate groups with proximity instead: tight inner spacing (`4px` between label and description), 4× to 6× larger outer spacing (`24px` between sibling rows), and generous top margin (`24px–40px`) before each section heading. Keep hairline borders only where spacing alone cannot clarify alignment (such as under a table header), and align a borderless table's outer columns flush with surrounding prose (`padding-left: 0` on the first column, `padding-right: 0` on the last).
+- **Make heading spacing asymmetric.** Put 3× to 4× more space above a heading than below it (e.g., `22px–32px` top, `6px–8px` bottom) so the heading visually binds to the content below it, not the block above. Even a heading matching body size and weight reads as a heading when spacing is asymmetric.
 
 ## 4. Dense UI Type Scale
 
 For dense app UI, reject Tailwind's coarse `12 / 14 / 16px` jumps at the small end. Start with fine 1px steps and tune once real text is on screen:
 
-- `11px`: keyboard shortcuts, micro badges, uppercase section labels
-- `12px`: filenames, tags, secondary chips
-- `13px` / `18px` line-height: tool calls, dense metadata, table cells
-- `14px`: panel titles, form labels, compact controls
-- `15px` / `24px` line-height: primary body copy, issue descriptions, replies
-- `20px` and `30px+`: reserved for settings headers, page titles, or editorial display
+- `11px`: keyboard shortcuts, micro badges, uppercase eyebrows and table headers
+- `12px`: filenames, tags, compact inline code
+- `13px` / `18px` line-height: setting descriptions, secondary copy, tool calls, table cells
+- `14px`: section subheadings (`h2`–`h4`), setting labels, panel titles, compact controls
+- `15px` / `24px` line-height: primary body prose, issue descriptions, replies
+- `20px–32px`: reserved for top-level page titles (`h1`) or editorial display, not sub-section headings
 
 Keep most app screens to 4–6 active sizes.
 
 ## 5. Measure, Leading, Tracking, and Color
 
 - **Cap Latin prose at `45ch–65ch`** (`~450px–660px` at `16px` Inter; `640px` is a solid default) instead of stretching full container width. `ch` scales with font size; widen `line-height` slightly as columns get wider.
+- **Protect narrow viewports (`≤ 640px`).** Scale horizontal page padding down (`16px–20px` instead of desktop `40px–48px`) and step down large display titles on mobile so prose stays comfortable and tables or top bars never crush short labels into one-character vertical stacks.
 - **Use unitless `line-height`** so spacing scales with font size; fixed pixel line heights crowd larger type.
 - **Tune leading and tracking to each role** instead of applying `line-height: 1.5` and `letter-spacing: 0` everywhere:
   - Small all-caps labels (`11–12px`): `letter-spacing: 0.06em` to `0.09em`, `line-height: 1.2–1.35` (tight uppercase reads cramped).
@@ -60,9 +61,9 @@ Keep most app screens to 4–6 active sizes.
 
 ## 6. Line Wrapping, Mixed Fonts, Numerals, and Truncation
 
-- **Headings**: default to `text-wrap: balance` to keep two-line headings roughly even and prevent orphaned final words. On landing-page hero headlines where phrasing beats equal line widths, break intentionally by clause or sentence instead.
+- **Headings (`h1`–`h4`)**: set `text-wrap: balance` on every heading level (not only multi-line hero titles) so headings stay balanced across desktop and mobile viewports and avoid orphaned final words. On landing-page hero headlines where phrasing beats equal line widths, break intentionally by clause or sentence instead.
 - **Body paragraphs**: apply `text-wrap: pretty` to avoid a single short word (runt) on the last line. For high-craft static editorial sites needing paragraph-wide rag balancing or justification, reach for Good Rag (left-aligned) or Justif (justified).
-- **Bound pairs**: keep inseparable short pairs (e.g., `24&nbsp;px`, brand names, short trailing phrases) together with `&nbsp;`, not hardcoded `<br>`, which breaks across viewport widths.
+- **Bound pairs and short UI labels**: keep inseparable short pairs (e.g., `24&nbsp;px`, brand names, short trailing phrases) together with `&nbsp;`, not hardcoded `<br>`, which breaks across viewport widths. Keep short nav/language links, badges, and table headers `white-space: nowrap` (wrapping the container row when needed) so narrow screens never split them into vertical character stacks.
 - **Justified text**: avoid `text-align: justify` on narrow web columns unless backed by hyphenation or a paragraph-wide engine; greedy line-by-line justification creates rivers.
 - **Calibrate inline `<code>` by perceived size.** Step inline monospace down `1–2px` (`~0.875em`, e.g., `14px` monospace inside `16px` Inter) so wide monospace glyphs match the surrounding paragraph's typographic color. For serif/sans x-height calibration, see `references/typefaces.md`.
 - **Align numerals with `tabular-nums`.** Apply `font-variant-numeric: tabular-nums` to tables, prices, counts, timestamps, timers, KPI readouts, and any vertically aligned or live-updating numbers so columns align and ticking values never jitter. Use a monospace font for code, keyboard shortcuts, and version numbers.
@@ -76,4 +77,4 @@ When auditing or reviewing existing UI typography, present every finding in a si
 | --- | --- | --- |
 | `<hr>` between every settings item | `4px` inner gap, `24px` group gap | Proximity groups rows without divider clutter |
 
-Before finishing any implementation or review, confirm the resulting code satisfies Sections 1 and 3–6 (plus every loaded reference file) with no unrequested row dividers, uncalibrated mixed-font spans, or clipped descenders.
+Before finishing any implementation or review, confirm the resulting page reads cleanly at both desktop and mobile (~`375px`) widths and satisfies Sections 1 and 3–6 (plus every loaded reference file) with no squished table columns, unrequested dividers, uncalibrated mixed-font spans, or clipped descenders.
