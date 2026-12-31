@@ -53,7 +53,7 @@ Decide which one the action needs before writing any text.
 
 - **Reversible**: do it at once and offer `Undo` in the toast. `Folder archived. Undo`
 - **Permanent, bulk, or visible to others**: confirm first, with three parts.
-  - Title: the action and the object by name. `Delete "Kyoto walks"?`
+  - Title: the action and the object by name. `Delete "Book notes"?`
   - Body: what is lost, with a count. `Its 12 notes will be permanently deleted.`
   - Buttons: both outcomes. `Keep folder` / `Delete folder`
 
@@ -77,7 +77,7 @@ When reviewing existing text, list every finding in one table before editing:
 
 | Before | After | Why |
 | --- | --- | --- |
-| `Are you sure?` with `Cancel` / `OK` | `Delete "Kyoto walks"?` with `Keep folder` / `Delete folder` | The buttons state both outcomes |
+| `Are you sure?` with `Cancel` / `OK` | `Delete "Old drafts"?` with `Keep folder` / `Delete folder` | The buttons state both outcomes |
 
 Finish when all of these hold for every string you touched:
 
